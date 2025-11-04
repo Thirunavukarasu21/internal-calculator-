@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Internal Marks Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: left;
+    }
+    input {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    input.invalid {
+      border-color: red;
+      background-color: #ffe5e5;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+    .credits {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #555;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Internal Marks Calculator</h2>
+
+    <label>FAT-1 Test (out of 50):</label>
+    <input type="number" id="fat1" max="50" min="0">
+
+    <label>FAT-2 Test (out of 50):</label>
+    <input type="number" id="fat2" max="50" min="0">
+
+    <label>FAT-3 Test (out of 50):</label>
+    <input type="number" id="fat3" max="50" min="0">
+
+    <label>Assignment-1 (out of 50):</label>
+    <input type="number" id="ass1" max="50" min="0">
+
+    <label>Assignment-2 (out of 50):</label>
+    <input type="number" id="ass2" max="50" min="0">
+
+    <label>Assignment-3 (out of 50):</label>
+    <input type="number" id="ass3" max="50" min="0">
+
+    <button onclick="calculateInternal()">Calculate Internal Marks</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="credits">
+      Created by <b>Thirunavukarasu T R</b>, <b>Thamizh Selvan P</b>, and <b>Tanish M</b><br>
+      <i>Third Year Computer Science</i>
+    </div>
+  </div>
+
+  <script>
+    // Function to auto-limit all inputs between 0 and 50
+    function limitInput(id) {
+      const input = document.getElementById(id);
+      input.addEventListener("input", () => {
+        if (input.value > 50) input.value = 50;
+        if (input.value < 0) input.value = 0;
+      });
+    }
+
+    // Apply limit for all fields
+    ['fat1', 'fat2', 'fat3', 'ass1', 'ass2', 'ass3'].forEach(limitInput);
+
+    function calculateInternal() {
+      let fat1 = parseFloat(document.getElementById('fat1').value) || 0;
+      let fat2 = parseFloat(document.getElementById('fat2').value) || 0;
+      let fat3 = parseFloat(document.getElementById('fat3').value) || 0;
+      let ass1 = parseFloat(document.getElementById('ass1').value) || 0;
+      let ass2 = parseFloat(document.getElementById('ass2').value) || 0;
+      let ass3 = parseFloat(document.getElementById('ass3').value) || 0;
+
+      // Highlight invalid fields if needed
+      ['fat1', 'fat2', 'fat3', 'ass1', 'ass2', 'ass3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el.value > 50 || el.value < 0) el.classList.add('invalid');
+        else el.classList.remove('invalid');
+      });
+
+      // Average calculations
+      let fat_avg = (fat1 + fat2 + fat3) / 3;
+      let ass_avg = (ass1 + ass2 + ass3) / 3;
+
+      // Convert to internal marks (40 total: 28 from FATs + 12 from Assignments)
+      let fat_internal = (fat_avg / 50) * 28;
+      let ass_internal = (ass_avg / 50) * 12;
+      let total_internal = fat_internal + ass_internal;
+
+      document.getElementById('result').innerHTML =
+        "Total Internal Marks: " + total_internal.toFixed(2) + " / 40";
+    }
+  </script>
+</body>
+</html>
